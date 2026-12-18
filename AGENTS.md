@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Use the TanStack Start index route for this single-page landing page; sections remain on the same page because this is an ad landing page without navigation.
+- Keep contact preparation client-side and explicitly require the visitor to send on WhatsApp; no CRM submission is claimed until an integration exists.
