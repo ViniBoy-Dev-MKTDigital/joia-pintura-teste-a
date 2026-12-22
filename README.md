@@ -18,7 +18,8 @@ Leva o visitante ao WhatsApp, direto ou por um formulário.
 | Ordem das seções (tirar ou trocar de lugar) | `src/App.tsx`                            |
 | Visual de uma seção                         | `src/components/sections/<Seção>.tsx`    |
 | Cores, fonte, cantos arredondados           | `src/styles/tokens.css`                  |
-| Fotos e ícone da aba                        | `public/images/` e `public/favicon.png`  |
+| Fotos e logo do cabeçalho                   | `public/images/` (`marca.png`)           |
+| Ícone da aba do navegador                   | `public/favicon.png`                     |
 
 ## Estrutura
 
