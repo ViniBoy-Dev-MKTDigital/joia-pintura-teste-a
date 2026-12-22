@@ -1,26 +1,82 @@
-# Joia | Pintura - Teste A
+# Depósito Joia — Página de Pintura
 
-Whatsapp para chamada 31 33954832
-Usar valores fictícios
-Usar o endereço no final da pagina: Av. José Faria da Rocha, 5614 - Eldorado, Contagem - MG, 32310-210
+Landing page de campanha (Google Ads e Meta Ads) para o serviço de pintura.
+Leva o visitante ao WhatsApp, direto ou por um formulário.
 
-This project was built with [Lovable](https://lovable.dev).
+- WhatsApp: (31) 3395-4832
+- Endereço: Av. José Faria da Rocha, 5614 - Eldorado, Contagem - MG, 32310-210
+- Feita com React + Vite. Publicada na Vercel.
 
-## Build with Lovable
+## Onde mexer
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/91fe337c-70b2-4cc4-a3e2-46e7ea989085).
+| Quero mudar...                              | Arquivo                                  |
+| ------------------------------------------- | ---------------------------------------- |
+| Textos, serviços, perguntas, depoimentos    | `src/content/pintura.ts`                 |
+| Telefone, endereço, mensagem do WhatsApp    | `src/config/site.ts`                     |
+| IDs do GTM, Meta Pixel e Google Ads         | `src/config/tracking.ts`                 |
+| Título do Google, descrição, imagem de link | `index.html`                             |
+| Ordem das seções (tirar ou trocar de lugar) | `src/App.tsx`                            |
+| Visual de uma seção                         | `src/components/sections/<Seção>.tsx`    |
+| Cores, fonte, cantos arredondados           | `src/styles/tokens.css`                  |
+| Fotos e ícone da aba                        | `public/images/` e `public/favicon.png`  |
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+## Estrutura
 
-## Development
+```
+index.html                  SEO e ícone da aba
+public/
+  favicon.png               ícone da aba
+  images/                   fotos (ex.: pintura-topo.jpg)
+src/
+  main.tsx                  ponto de entrada (carrega o rastreamento e a página)
+  App.tsx                   ordem das seções
+  config/                   dados da empresa e IDs de rastreamento
+  content/                  todos os textos da página
+  lib/                      lógica: WhatsApp e rastreamento de anúncios
+  components/
+    layout/                 cabeçalho, rodapé, WhatsApp flutuante, moldura da página
+    sections/               uma seção da página por arquivo
+    ui/                     peças reutilizáveis (botão de WhatsApp, marca, título)
+  styles/
+    tokens.css              cores e medidas
+    base.css                reset, botões, cartões (ui)
+    layout.css              cabeçalho, rodapé, grades (layout)
+    sections.css            estilo de cada seção (sections)
+```
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Fotos
+
+Salve as fotos em `public/images/`. A foto do topo deve se chamar `pintura-topo.jpg`
+(proporção 4:3, por exemplo 1200×900, até ~300 KB). O nome pode ser trocado em
+`src/content/pintura.ts`. Sem o arquivo, o topo aparece só com o texto.
+
+## Rastreamento (Google Ads e Meta Ads)
+
+Preencha os IDs em `src/config/tracking.ts`. Eventos enviados ao `dataLayer`:
+
+| Evento           | Quando                                          | Meta      |
+| ---------------- | ----------------------------------------------- | --------- |
+| `click_whatsapp` | clique em qualquer botão de WhatsApp            | `Contact` |
+| `generate_lead`  | formulário enviado para o WhatsApp              | `Lead`    |
+| `scroll_50`      | rolou metade da página                          | —         |
+| `scroll_100`     | rolou até o fim                                 | —         |
+
+Todo evento leva `cta_location` (onde foi o clique) e os parâmetros da campanha
+(`utm_*`, `gclid`, `fbclid`), guardados quando o visitante chega pelo anúncio.
+
+## Rodar no computador
+
+Precisa do Node.js 20 ou mais novo.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+npm install
+npm run dev      # abre em http://localhost:5173
+npm run build    # confere os tipos e gera a pasta dist/
+npm test
 ```
+
+## Publicar na Vercel
+
+1. Em vercel.com, **Add New → Project** e importe este repositório do GitHub.
+2. A Vercel reconhece o Vite sozinha (build `npm run build`, saída `dist`).
+3. Cada push na branch `main` publica uma versão nova.
