@@ -96,32 +96,17 @@
 /* Nossos serviços (galeria de fotos) */
 .gallery {
   display: grid;
-  gap: 56px;
-}
-
-.gallery-group {
-  display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: 40px;
-  align-items: center;
-}
-
-.gallery-text p {
-  margin: 10px 0 24px;
-}
-
-.gallery-photos {
-  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  grid-template-columns: repeat(2, 1fr);
 }
 
-.gallery-photos img {
+.gallery img {
   width: 100%;
-  height: 100%;
+  height: auto;
   aspect-ratio: 940 / 788;
   object-fit: cover;
   border-radius: var(--radius);
+  background: var(--color-bg-muted); /* cor de fundo enquanto a foto carrega */
 }
 
 /* Serviços */
@@ -377,9 +362,9 @@ blockquote {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .gallery-group {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
   }
 
   .hero-figure {

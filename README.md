@@ -26,11 +26,13 @@ Leva o visitante ao WhatsApp, direto ou por um formulário.
 
 ```
 index.html                  SEO e ícone da aba
+scripts/prerender.mjs       último passo do build: põe o HTML da página em dist/index.html
 public/
   favicon.png               ícone da aba
   images/                   fotos (ex.: pintura-topo.jpg)
 src/
-  main.tsx                  ponto de entrada (carrega o rastreamento e a página)
+  main.tsx                  ponto de entrada no navegador (rastreamento, fonte e página)
+  entry-server.tsx          usado só no build para gerar o HTML pronto
   App.tsx                   ordem das seções
   config/                   dados da empresa e IDs de rastreamento
   content/                  todos os textos da página
@@ -48,8 +50,10 @@ src/
 
 ## Fotos
 
-- **Nossos serviços:** fotos em `public/images/servicos/` (JPG, 940×788, até ~80 KB).
-  Para incluir uma foto, salve o arquivo lá e acrescente na lista `gallery` em `src/content/pintura.ts`.
+- **Nossos serviços:** fotos em `public/images/servicos/`, em WebP e em duas larguras:
+  `<nome>-480.webp` (celular) e `<nome>-940.webp` (computador), proporção 940×788.
+  Para incluir uma foto, gere os dois arquivos e acrescente o nome na lista `gallery` em
+  `src/content/pintura.ts`.
 - **Topo e chamada final:** figuras com fundo transparente em WebP (`penelope-joia.webp` e
   `penelope-bigode.webp`, 540×960). Elas ficam "em pé" na borda de baixo da seção.
 - Prefira imagens leves: o visitante do anúncio quase sempre está no celular.
@@ -67,6 +71,14 @@ Preencha os IDs em `src/config/tracking.ts`. Eventos enviados ao `dataLayer`:
 
 Todo evento leva `cta_location` (onde foi o clique) e os parâmetros da campanha
 (`utm_*`, `gclid`, `fbclid`), guardados quando o visitante chega pelo anúncio.
+
+## Velocidade no celular
+
+- O build gera o HTML da página já pronto (`scripts/prerender.mjs`): o conteúdo aparece antes
+  do JavaScript terminar de baixar, e o Google e o Meta leem a página completa.
+- A fonte Inter fica hospedada no próprio site (`@fontsource-variable/inter`), sem Google Fonts.
+- Imagens em WebP, com versão menor para celular; as que ficam abaixo do topo carregam só
+  quando o visitante chega perto delas.
 
 ## Rodar no computador
 

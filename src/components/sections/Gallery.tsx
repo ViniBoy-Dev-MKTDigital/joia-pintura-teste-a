@@ -1,33 +1,31 @@
 import { SectionTitle } from "@/components/ui/SectionTitle";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { gallery, galleryIntro } from "@/content/pintura";
 
-/** "Nossos serviços": fotos de acabamentos, agrupadas por tipo de serviço. */
+const DIR = "/images/servicos";
+
+/** "Nossos serviços": só as fotos. Cada foto tem duas versões (480 e 940 px de largura);
+ *  o navegador baixa a menor no celular e a maior no computador. */
 export function Gallery() {
   return (
     <section className="section" id="nossos-servicos">
       <div className="container">
-        <SectionTitle title={galleryIntro.title} subtitle={galleryIntro.subtitle} />
-        <div className="gallery">
-          {gallery.map((group) => (
-            <article className="gallery-group" key={group.title}>
-              <div className="gallery-text">
-                <h3>{group.title}</h3>
-                <p className="muted">{group.text}</p>
-                <WhatsAppButton location="galeria" message={group.whatsappMessage}>
-                  {group.cta}
-                </WhatsAppButton>
-              </div>
-              <ul className={`gallery-photos gallery-photos--${group.photos.length}`}>
-                {group.photos.map((photo) => (
-                  <li key={photo.src}>
-                    <img src={photo.src} alt={photo.alt} width={940} height={788} loading="lazy" />
-                  </li>
-                ))}
-              </ul>
-            </article>
+        <SectionTitle title={galleryIntro.title} />
+        <ul className="gallery">
+          {gallery.map((photo) => (
+            <li key={photo.name}>
+              <img
+                src={`${DIR}/${photo.name}-940.webp`}
+                srcSet={`${DIR}/${photo.name}-480.webp 480w, ${DIR}/${photo.name}-940.webp 940w`}
+                sizes="(max-width: 900px) 50vw, 370px"
+                alt={photo.alt}
+                width={940}
+                height={788}
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

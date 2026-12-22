@@ -28,43 +28,17 @@ export const hero = {
   imageAlt: "Dona Penélope, do Depósito Joia, de capacete e macacão fazendo sinal de positivo",
 };
 
-export type GalleryGroup = {
-  title: string;
-  text: string;
-  cta: string;
-  whatsappMessage: string;
-  photos: { src: string; alt: string }[];
-};
+export const galleryIntro = { title: "Nossos serviços" };
 
-export const galleryIntro = {
-  title: "Nossos serviços",
-  subtitle: "Veja alguns dos acabamentos que fazemos.",
-};
-
-// Fotos em public/images/servicos/ (JPG de 940x788). Para incluir uma foto, salve lá e liste aqui.
-export const gallery: GalleryGroup[] = [
-  {
-    title: "Pintura alto padrão",
-    text: "Paredes lisas, cor uniforme e acabamento limpo em rodapés, portas e interruptores.",
-    cta: "Quero esse acabamento",
-    whatsappMessage: "Olá! Vim pelo site e quero um orçamento de pintura alto padrão.",
-    photos: [
-      { src: "/images/servicos/alto-padrao-01.jpg", alt: "Quarto com parede branca lisa e porta de madeira" },
-      { src: "/images/servicos/alto-padrao-02.jpg", alt: "Cozinha com paredes brancas recém-pintadas e janela" },
-    ],
-  },
-  {
-    title: "Massa de efeito (cimento queimado)",
-    text: "Textura com cara de cimento queimado para salas, quartos, varandas e áreas externas.",
-    cta: "Quero esse acabamento",
-    whatsappMessage: "Olá! Vim pelo site e quero um orçamento de massa de efeito (cimento queimado).",
-    photos: [
-      { src: "/images/servicos/massa-efeito-01.jpg", alt: "Sala com paredes em efeito cimento queimado e luminária dourada" },
-      { src: "/images/servicos/massa-efeito-02.jpg", alt: "Canto de parede com textura de cimento queimado claro" },
-      { src: "/images/servicos/massa-efeito-03.jpg", alt: "Varanda com muro em cimento queimado cinza" },
-      { src: "/images/servicos/massa-efeito-04.jpg", alt: "Parede externa com acabamento em cimento queimado" },
-    ],
-  },
+// Fotos em public/images/servicos/, cada uma em duas larguras: <nome>-480.webp e <nome>-940.webp.
+// Para incluir uma foto, gere os dois arquivos e acrescente o nome aqui.
+export const gallery: { name: string; alt: string }[] = [
+  { name: "alto-padrao-01", alt: "Quarto com parede branca lisa e porta de madeira" },
+  { name: "massa-efeito-01", alt: "Sala com paredes em efeito cimento queimado e luminária dourada" },
+  { name: "alto-padrao-02", alt: "Cozinha com paredes brancas recém-pintadas e janela" },
+  { name: "massa-efeito-02", alt: "Canto de parede com textura de cimento queimado claro" },
+  { name: "massa-efeito-03", alt: "Varanda com muro em cimento queimado cinza" },
+  { name: "massa-efeito-04", alt: "Parede externa com acabamento em cimento queimado" },
 ];
 
 export const benefits: { icon: LucideIcon; label: string }[] = [

@@ -11,7 +11,7 @@
   --color-bg-dark: #002f63; /* azul escuro do formulário */
   --color-border: #dbe3ef;
 
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --radius: 10px;
   --container: 1120px;
   --header-height: 72px;
