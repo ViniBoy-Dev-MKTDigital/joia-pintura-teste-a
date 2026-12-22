@@ -19,6 +19,7 @@ Leva o visitante ao WhatsApp, direto ou por um formulário.
 | Visual de uma seção                         | `src/components/sections/<Seção>.tsx`    |
 | Cores, fonte, cantos arredondados           | `src/styles/tokens.css`                  |
 | Fotos e logo do cabeçalho                   | `public/images/` (`marca.png`)           |
+| Fotos da seção "Nossos serviços"           | `public/images/servicos/` + lista em `src/content/pintura.ts` |
 | Ícone da aba do navegador                   | `public/favicon.png`                     |
 
 ## Estrutura
@@ -47,9 +48,11 @@ src/
 
 ## Fotos
 
-Salve as fotos em `public/images/`. A foto do topo deve se chamar `pintura-topo.jpg`
-(proporção 4:3, por exemplo 1200×900, até ~300 KB). O nome pode ser trocado em
-`src/content/pintura.ts`. Sem o arquivo, o topo aparece só com o texto.
+- **Nossos serviços:** fotos em `public/images/servicos/` (JPG, 940×788, até ~80 KB).
+  Para incluir uma foto, salve o arquivo lá e acrescente na lista `gallery` em `src/content/pintura.ts`.
+- **Topo e chamada final:** figuras com fundo transparente em WebP (`penelope-joia.webp` e
+  `penelope-bigode.webp`, 540×960). Elas ficam "em pé" na borda de baixo da seção.
+- Prefira imagens leves: o visitante do anúncio quase sempre está no celular.
 
 ## Rastreamento (Google Ads e Meta Ads)
 

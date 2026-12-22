@@ -1,6 +1,7 @@
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Benefits } from "@/components/sections/Benefits";
 import { Faq } from "@/components/sections/Faq";
+import { Gallery } from "@/components/sections/Gallery";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Hero } from "@/components/sections/Hero";
 import { Process } from "@/components/sections/Process";
@@ -15,6 +16,7 @@ export function App() {
     <PageLayout>
       <Hero />
       <Benefits />
+      <Gallery />
       <Services />
       <Process />
       <WhyUs />

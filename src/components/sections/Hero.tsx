@@ -31,9 +31,11 @@ export function Hero() {
         </div>
         {hasImage && (
           <img
-            className="hero-image"
+            className="hero-figure"
             src={hero.image}
             alt={hero.imageAlt}
+            width={540}
+            height={960}
             fetchPriority="high"
             onError={() => setHasImage(false)}
           />

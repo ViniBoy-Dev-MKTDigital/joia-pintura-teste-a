@@ -16,9 +16,13 @@
   color: rgb(255 255 255 / 0.75);
 }
 
-/* Hero */
+/* Hero: a figura fica "em pé" sobre a faixa de benefícios, por isso sem espaço embaixo */
 .hero {
-  padding: 56px 0 64px;
+  padding: 56px 0 0;
+}
+
+.hero-text {
+  padding-bottom: 64px;
 }
 
 .hero-inner {
@@ -56,11 +60,11 @@
   color: var(--color-muted);
 }
 
-.hero-image {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: var(--radius);
+.hero-figure {
+  justify-self: center;
+  align-self: end;
+  width: auto;
+  height: min(520px, 70vh);
 }
 
 /* Faixa de benefícios */
@@ -87,6 +91,37 @@
 
 .benefits-list svg {
   color: var(--color-accent);
+}
+
+/* Nossos serviços (galeria de fotos) */
+.gallery {
+  display: grid;
+  gap: 56px;
+}
+
+.gallery-group {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.gallery-text p {
+  margin: 10px 0 24px;
+}
+
+.gallery-photos {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.gallery-photos img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 940 / 788;
+  object-fit: cover;
+  border-radius: var(--radius);
 }
 
 /* Serviços */
@@ -303,13 +338,30 @@ blockquote {
   margin-top: 10px;
 }
 
-/* Chamada final */
+/* Chamada final: o pintor fica "em pé" na borda de baixo da seção */
 .final-cta {
-  text-align: center;
+  padding-bottom: 0;
+}
+
+.final-cta-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+}
+
+.final-cta-text {
+  padding-bottom: 80px;
 }
 
 .final-cta .lead {
   margin-bottom: 28px;
+}
+
+.final-cta-figure {
+  align-self: end;
+  width: auto;
+  height: 420px;
 }
 
 /* Tablet e celular */
@@ -324,6 +376,30 @@ blockquote {
   .steps {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .gallery-group {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .hero-figure {
+    height: 380px;
+  }
+
+  .final-cta-inner {
+    grid-template-columns: 1fr;
+    gap: 0;
+    text-align: center;
+  }
+
+  .final-cta-text {
+    padding-bottom: 32px;
+  }
+
+  .final-cta-figure {
+    justify-self: center;
+    height: 300px;
+  }
 }
 
 @media (max-width: 560px) {
@@ -332,7 +408,15 @@ blockquote {
   }
 
   .hero {
-    padding: 32px 0 44px;
+    padding-top: 32px;
+  }
+
+  .hero-text {
+    padding-bottom: 32px;
+  }
+
+  .hero-figure {
+    height: 300px;
   }
 
   .hero-actions .btn {

@@ -22,11 +22,50 @@ export const hero = {
   primaryCta: "Pedir orçamento no WhatsApp",
   secondaryCta: "Preencher formulário",
   checks: ["Orçamento sem compromisso", "Com ou sem material"],
-  // Foto do topo: salve o arquivo em public/images/ com este nome.
-  // Enquanto o arquivo não existir, o topo aparece sem foto.
-  image: "/images/pintura-topo.jpg",
-  imageAlt: "Parede recém-pintada pela equipe do Depósito Joia",
+  // Imagem do topo (fundo transparente, fica "em pé" sobre a faixa de benefícios).
+  // Se o arquivo não existir em public/images/, o topo aparece só com o texto.
+  image: "/images/penelope-joia.webp",
+  imageAlt: "Dona Penélope, do Depósito Joia, de capacete e macacão fazendo sinal de positivo",
 };
+
+export type GalleryGroup = {
+  title: string;
+  text: string;
+  cta: string;
+  whatsappMessage: string;
+  photos: { src: string; alt: string }[];
+};
+
+export const galleryIntro = {
+  title: "Nossos serviços",
+  subtitle: "Veja alguns dos acabamentos que fazemos.",
+};
+
+// Fotos em public/images/servicos/ (JPG de 940x788). Para incluir uma foto, salve lá e liste aqui.
+export const gallery: GalleryGroup[] = [
+  {
+    title: "Pintura alto padrão",
+    text: "Paredes lisas, cor uniforme e acabamento limpo em rodapés, portas e interruptores.",
+    cta: "Quero esse acabamento",
+    whatsappMessage: "Olá! Vim pelo site e quero um orçamento de pintura alto padrão.",
+    photos: [
+      { src: "/images/servicos/alto-padrao-01.jpg", alt: "Quarto com parede branca lisa e porta de madeira" },
+      { src: "/images/servicos/alto-padrao-02.jpg", alt: "Cozinha com paredes brancas recém-pintadas e janela" },
+    ],
+  },
+  {
+    title: "Massa de efeito (cimento queimado)",
+    text: "Textura com cara de cimento queimado para salas, quartos, varandas e áreas externas.",
+    cta: "Quero esse acabamento",
+    whatsappMessage: "Olá! Vim pelo site e quero um orçamento de massa de efeito (cimento queimado).",
+    photos: [
+      { src: "/images/servicos/massa-efeito-01.jpg", alt: "Sala com paredes em efeito cimento queimado e luminária dourada" },
+      { src: "/images/servicos/massa-efeito-02.jpg", alt: "Canto de parede com textura de cimento queimado claro" },
+      { src: "/images/servicos/massa-efeito-03.jpg", alt: "Varanda com muro em cimento queimado cinza" },
+      { src: "/images/servicos/massa-efeito-04.jpg", alt: "Parede externa com acabamento em cimento queimado" },
+    ],
+  },
+];
 
 export const benefits: { icon: LucideIcon; label: string }[] = [
   { icon: ShieldCheck, label: "Acabamento caprichado" },
@@ -44,8 +83,8 @@ export type Service = {
 };
 
 export const servicesIntro = {
-  title: "O que a gente faz",
-  subtitle: "Dois tipos de serviço, os dois com ou sem material.",
+  title: "Escolha o tipo de pintura",
+  subtitle: "Os dois serviços podem ser feitos com ou sem material.",
   note: "Precisa de tinta, massa ou rolo? Tem tudo na nossa loja no Eldorado.",
 };
 
@@ -113,7 +152,12 @@ export const quoteIntro = {
   consultantsLabel: "Converse diretamente com um de nossos consultores:",
 };
 
-export const serviceOptions = ["Pintura interna", "Pintura para entrega de imóvel", "Ainda não sei"];
+export const serviceOptions = [
+  "Pintura interna",
+  "Pintura para entrega de imóvel",
+  "Massa de efeito (cimento queimado)",
+  "Ainda não sei",
+];
 
 export const faqIntro = { title: "Dúvidas frequentes" };
 
@@ -125,6 +169,10 @@ export const faqs: { question: string; answer: string }[] = [
   {
     question: "Vocês fornecem o material?",
     answer: "Se você quiser, sim: tinta, massa, lixa, fita e proteção. Também pode comprar o material por conta própria ou na nossa loja.",
+  },
+  {
+    question: "Vocês fazem massa de efeito e cimento queimado?",
+    answer: "Sim. Veja as fotos na seção Nossos serviços e peça o orçamento pelo WhatsApp, de preferência com fotos do ambiente.",
   },
   {
     question: "Que tinta vocês usam?",
@@ -152,4 +200,6 @@ export const finalCta = {
   title: "Vai pintar a casa ou entregar o apartamento?",
   text: "Fale com a gente pelo WhatsApp e receba seu orçamento.",
   button: "Chamar no WhatsApp",
+  image: "/images/penelope-bigode.webp",
+  imageAlt: "Pintor do Depósito Joia de capacete e macacão segurando um rolo de pintura",
 };

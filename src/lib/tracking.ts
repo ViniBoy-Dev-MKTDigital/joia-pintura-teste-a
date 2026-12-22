@@ -18,6 +18,7 @@ export type CtaLocation =
   | "cabecalho"
   | "topo"
   | "servicos"
+  | "galeria"
   | "diferenciais"
   | "final"
   | "rodape"
